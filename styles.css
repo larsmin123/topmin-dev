@@ -433,7 +433,7 @@ h3 {
 
 .plate-print {
   padding: 8px;
-  background: #f2f2f2;
+  background: #c1c1c1;
 }
 
 .plate-print img {
@@ -576,12 +576,12 @@ h3 {
   justify-content: center;
   aspect-ratio: 5 / 7;
   padding: 32px;
-  background: #f2f2f2;
+  background: #c1c1c1;
   transition: background 400ms var(--ease);
 }
 
 .case-frame:hover {
-  background: #e6e6e6;
+  background: #b4b4b4;
 }
 
 .case-gallery-prints .case-frame img {

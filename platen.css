@@ -322,7 +322,7 @@ button:focus-visible {
 
 .prints .pl {
   padding: 8px;
-  background: #f2f2f2;
+  background: #c1c1c1;
 }
 
 .prints .pl img {
@@ -330,7 +330,7 @@ button:focus-visible {
 }
 
 .prints .viewer-stage {
-  background: #f2f2f2;
+  background: #c1c1c1;
 }
 
 .prints [data-tool="measure"] {
