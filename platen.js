@@ -341,11 +341,16 @@
     plateEl.style.height = plate.h + 'px';
     plateImg.src = plate.full || 'images/platen/' + plate.id + '.jpg';
     plateImg.alt = plate.title;
+    // Witte scanrand van het bronbeeld wegknippen (delen links, boven, rechts, onder)
+    var crop = plate.crop;
+    plateImg.style.clipPath = crop
+      ? 'inset(' + crop[1] * 100 + '% ' + crop[2] * 100 + '% ' + crop[3] * 100 + '% ' + crop[0] * 100 + '%)'
+      : '';
     titleEl.textContent = plate.title;
     numberEl.textContent = plate.number;
     fillMeta(plate);
     drawMeasure(plate);
-    measure.hidden = true;
+    measure.setAttribute('hidden', '');
     measureButton.setAttribute('aria-pressed', 'false');
     viewer.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -433,8 +438,9 @@
       if (tool === 'out') zoomAt(1 / ZOOM_STEP, 0, 0);
       if (tool === 'close') closeViewer();
       if (tool === 'measure') {
-        measure.hidden = !measure.hidden;
-        button.setAttribute('aria-pressed', String(!measure.hidden));
+        // Een svg kent geen hidden-eigenschap, dus via het attribuut
+        var shown = measure.toggleAttribute('hidden') === false;
+        button.setAttribute('aria-pressed', String(shown));
       }
     });
 
