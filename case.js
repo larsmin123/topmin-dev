@@ -5,8 +5,8 @@
 
   var cases = window.TOPMIN_CASES || [];
   var params = new URLSearchParams(window.location.search);
-  var lang = params.get('lang') === 'en' ? 'en' : 'nl';
-  var home = lang === 'en' ? 'en.html' : 'index.html';
+  var lang = params.get('lang') === 'nl' ? 'nl' : 'en';   // Engels is de standaard
+  var home = lang === 'nl' ? 'nl.html' : 'index.html';
   var WORDS = {
     nl: { back: 'Alle cases', next: 'Volgende case: ', image: 'beeld', zoom: 'zoom in', missing: 'Deze case bestaat niet.' },
     en: { back: 'All cases', next: 'Next case: ', image: 'image', zoom: 'zoom in', missing: 'This case does not exist.' }
@@ -16,7 +16,7 @@
   function find(selector) { return document.querySelector(selector); }
 
   function caseUrl(id) {
-    return 'case.html?c=' + encodeURIComponent(id) + (lang === 'en' ? '&lang=en' : '');
+    return 'case.html?c=' + encodeURIComponent(id) + (lang === 'nl' ? '&lang=nl' : '');
   }
 
   var index = -1;
