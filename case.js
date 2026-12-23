@@ -13,6 +13,14 @@
   };
   var words = WORDS[lang];
 
+  var EN = window.TOPMIN_EN || {};
+  function tr(text) { return lang === 'en' && EN[text] ? EN[text] : text; }
+  // Links naar de platen en prenten nemen de taal mee.
+  function withLang(href) {
+    if (lang !== 'nl' || !/^(platen|siebold)\.html/.test(href)) return href;
+    return href + (href.indexOf('?') === -1 ? '?' : '&') + 'lang=nl';
+  }
+
   function find(selector) { return document.querySelector(selector); }
 
   function caseUrl(id) {
@@ -50,7 +58,7 @@
   if (copy.link) {
     var more = document.createElement('a');
     more.className = 'mail';
-    more.href = copy.link[0];
+    more.href = withLang(copy.link[0]);
     more.textContent = copy.link[1];
     body.appendChild(more);
   }
@@ -75,15 +83,15 @@
       img.srcset = entry.srcset;
       img.sizes = '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw';
     }
-    img.alt = entry.title || item.title + ', ' + words.image + ' ' + (i + 1);
+    img.alt = tr(entry.title || '') || item.title + ', ' + words.image + ' ' + (i + 1);
     if (i > 2) img.loading = 'lazy';
 
     var frame = img;
     if (entry.href) {
       frame = document.createElement('a');
       frame.className = 'case-frame';
-      frame.href = entry.href;
-      frame.setAttribute('aria-label', (entry.title || item.title) + ', ' + words.zoom);
+      frame.href = withLang(entry.href);
+      frame.setAttribute('aria-label', (tr(entry.title || '') || item.title) + ', ' + words.zoom);
       frame.appendChild(img);
     }
     figure.appendChild(frame);
@@ -99,7 +107,7 @@
       if (entry.title) {
         var title = document.createElement('span');
         title.className = 'case-caption-title';
-        title.textContent = entry.title;
+        title.textContent = tr(entry.title);
         caption.appendChild(title);
       }
       figure.appendChild(caption);

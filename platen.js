@@ -5,16 +5,25 @@
   'use strict';
 
   // De assen komen van de pagina; zonder opgave zijn het de vijf van de objectfoto's.
+  // Engels is de standaard; ?lang=nl geeft Nederlands. De gegevens zijn Nederlands, tr() vertaalt wat getoond wordt.
+  var lang = new URLSearchParams(window.location.search).get('lang') === 'nl' ? 'nl' : 'en';
+  var EN = window.TOPMIN_EN || {};
+  function tr(text) { return lang === 'en' && EN[text] ? EN[text] : text; }
+  var WORDS = {
+    nl: { zoom: ', zoom in', noLink: 'Geen verband op ', none: 'Geen', show: function (n) { return ', toon de ' + n + ' platen'; }, golden: 'gulden snede', comma: ',' },
+    en: { zoom: ', zoom in', noLink: 'No link on ', none: 'None', show: function (n) { return ', show the ' + n + ' plates'; }, golden: 'golden ratio', comma: '.' }
+  }[lang];
+
   var AXIS_LIST = window.TOPMIN_AXES || [['vorm', 'Vorm'], ['materiaal', 'Materiaal'], ['techniek', 'Techniek'], ['motief', 'Motief'], ['verhouding', 'Verhouding']];
   var AXES = AXIS_LIST.map(function (pair) { return pair[0]; });
   var AXIS_LABEL = {};
-  AXIS_LIST.forEach(function (pair) { AXIS_LABEL[pair[0]] = pair[1]; });
+  AXIS_LIST.forEach(function (pair) { AXIS_LABEL[pair[0]] = tr(pair[1]); });
 
   // Benoemde verhoudingen. Een object hoort erbij als het er minder dan 3,5% van afwijkt.
   var NAMED_RATIOS = [
     { value: 1, label: '1 : 1' },
-    { value: Math.SQRT2, label: '1 : 1,41' },
-    { value: (1 + Math.sqrt(5)) / 2, label: '1 : 1,62, gulden snede' }
+    { value: Math.SQRT2, label: '1 : 1' + WORDS.comma + '41' },
+    { value: (1 + Math.sqrt(5)) / 2, label: '1 : 1' + WORDS.comma + '62, ' + WORDS.golden }
   ];
   var RATIO_TOLERANCE = 0.035;
   var SQUARE_TOLERANCE = 0.07;
@@ -33,11 +42,18 @@
   // Uit platen-data.js. box: [x, y, breedte, hoogte] van het object als deel van het beeld.
   var PLATES = window.TOPMIN_PLATES || [];
 
+  document.documentElement.lang = lang;
+  if (lang === 'nl') {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nl]'), function (el) { el.textContent = el.dataset.nl; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nl-label]'), function (el) { el.setAttribute('aria-label', el.dataset.nlLabel); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-home]'), function (el) { el.href = 'nl.html'; });
+  }
+
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function formatRatio(ratio) {
-    return '1 : ' + ratio.toFixed(2).replace('.', ',');
+    return '1 : ' + ratio.toFixed(2).replace('.', WORDS.comma);
   }
 
   function namedRatio(ratio) {
@@ -82,7 +98,7 @@
       button.type = 'button';
       // Liggende bladen krijgen twee kolommen, anders staan ze als postzegel in een staande tegel.
       button.className = plate.tw && plate.tw > plate.th * WIDE_FROM ? 'pl wide' : 'pl';
-      button.setAttribute('aria-label', plate.title + ', zoom in');
+      button.setAttribute('aria-label', tr(plate.title) + WORDS.zoom);
       var img = document.createElement('img');
       img.src = plate.thumb || 'images/lapse/' + plate.id + '.jpg';
       img.alt = '';
@@ -126,14 +142,14 @@
   function drawValues(all, shown) {
     while (caption.firstChild) caption.removeChild(caption.firstChild);
     if (!all.length) {
-      caption.textContent = 'Geen verband op ' + AXIS_LABEL[state.axis].toLowerCase();
+      caption.textContent = WORDS.noLink + AXIS_LABEL[state.axis].toLowerCase();
       return;
     }
     all.forEach(function (group) {
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'chip micro';
-      button.textContent = group.value + ' ' + group.ids.length;
+      button.textContent = tr(group.value) + ' ' + group.ids.length;
       button.setAttribute('aria-pressed', String(shown.indexOf(group) !== -1));
       button.addEventListener('click', function () {
         state.value = group.value;
@@ -305,12 +321,12 @@
       if (axis === 'verhouding' && !plate.named) {
         dd.textContent = formatRatio(plate.ratio);
       } else if (!plate[axis].length) {
-        dd.textContent = 'Geen';
+        dd.textContent = WORDS.none;
       }
 
       plate[axis].forEach(function (value) {
         var shared = PLATES.filter(function (other) { return other[axis].indexOf(value) !== -1; }).length;
-        var text = axis === 'verhouding' ? formatRatio(plate.ratio) + ' (' + value + ')' : value;
+        var text = axis === 'verhouding' ? formatRatio(plate.ratio) + ' (' + value + ')' : tr(value);
         if (shared < 2) {
           var span = document.createElement('span');
           span.textContent = text;
@@ -321,7 +337,7 @@
         button.type = 'button';
         button.className = 'value';
         button.textContent = text;
-        button.setAttribute('aria-label', text + ', toon de ' + shared + ' platen');
+        button.setAttribute('aria-label', text + WORDS.show(shared));
         button.addEventListener('click', function () {
           closeViewer(true);
           setAxis(axis, value);
@@ -340,13 +356,13 @@
     plateEl.style.width = plate.w + 'px';
     plateEl.style.height = plate.h + 'px';
     plateImg.src = plate.full || 'images/platen/' + plate.id + '.jpg';
-    plateImg.alt = plate.title;
+    plateImg.alt = tr(plate.title);
     // Witte scanrand van het bronbeeld wegknippen (delen links, boven, rechts, onder)
     var crop = plate.crop;
     plateImg.style.clipPath = crop
       ? 'inset(' + crop[1] * 100 + '% ' + crop[2] * 100 + '% ' + crop[3] * 100 + '% ' + crop[0] * 100 + '%)'
       : '';
-    titleEl.textContent = plate.title;
+    titleEl.textContent = tr(plate.title);
     numberEl.textContent = plate.number;
     fillMeta(plate);
     drawMeasure(plate);

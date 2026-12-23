@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOP/MIN, platen</title>
-<meta name="description" content="79 platen om in te zoomen, verbonden door wat erop te zien is: vorm, materiaal, techniek, motief en verhouding.">
+<title data-nl="TOP/MIN, platen">TOP/MIN, plates</title>
+<meta name="description" content="79 plates to zoom in on, linked by what you can see in them: shape, material, technique, motif and proportion.">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Cpath d='M30 82h10L70 18H60z' fill='%23000000'/%3E%3C/svg%3E">
@@ -13,7 +13,7 @@
 </head>
 <body class="sheet">
 
-<a class="logo" href="nl.html" aria-label="TOP/MIN, naar de site">
+<a class="logo" href="index.html" data-home aria-label="TOP/MIN, to the site" data-nl-label="TOP/MIN, naar de site">
   <svg viewBox="0 0 605 100" aria-hidden="true">
     <path d="M0 0h80v12H46v88H34V12H0z"/>
     <path fill-rule="evenodd" d="M146 0a50 50 0 1 0 0 100a50 50 0 1 0 0-100zm0 12a38 38 0 1 1 0 76a38 38 0 1 1 0-76z"/>
@@ -25,28 +25,28 @@
   </svg>
 </a>
 
-<a class="top-link menu-button micro" href="nl.html">Naar de site</a>
+<a class="top-link menu-button micro" href="index.html" data-home data-nl="Naar de site">To the site</a>
 
 <main>
   <section class="pl-section">
-    <span class="label micro">Platen</span>
-    <h1 class="pl-title">79 platen, vijf manieren van kijken.</h1>
-    <p class="lead">Wat hier verbonden is, is op de foto te zien of nagemeten. De platen staan van rond naar lang. Kies er een om in te zoomen.</p>
+    <span class="label micro" data-nl="Platen">Plates</span>
+    <h1 class="pl-title" data-nl="79 platen, vijf manieren van kijken.">79 plates, five ways of looking.</h1>
+    <p class="lead" data-nl="Wat hier verbonden is, is op de foto te zien of nagemeten. De platen staan van rond naar lang. Kies er een om in te zoomen.">What is linked here can be seen in the photograph or has been measured. The plates run from round to long. Pick one to zoom in.</p>
 
-    <div class="axes" role="group" aria-label="Verbind de platen op">
-      <button type="button" class="axis micro" data-axis="vorm" aria-pressed="true">Vorm</button>
-      <button type="button" class="axis micro" data-axis="materiaal" aria-pressed="false">Materiaal</button>
-      <button type="button" class="axis micro" data-axis="techniek" aria-pressed="false">Techniek</button>
-      <button type="button" class="axis micro" data-axis="motief" aria-pressed="false">Motief</button>
-      <button type="button" class="axis micro" data-axis="verhouding" aria-pressed="false">Verhouding</button>
+    <div class="axes" role="group" aria-label="Link the plates by" data-nl-label="Verbind de platen op">
+      <button type="button" class="axis micro" data-axis="vorm" aria-pressed="true" data-nl="Vorm">Shape</button>
+      <button type="button" class="axis micro" data-axis="materiaal" aria-pressed="false" data-nl="Materiaal">Material</button>
+      <button type="button" class="axis micro" data-axis="techniek" aria-pressed="false" data-nl="Techniek">Technique</button>
+      <button type="button" class="axis micro" data-axis="motief" aria-pressed="false" data-nl="Motief">Motif</button>
+      <button type="button" class="axis micro" data-axis="verhouding" aria-pressed="false" data-nl="Verhouding">Proportion</button>
     </div>
-    <div class="links-caption micro" role="group" aria-label="Waarden op deze as"></div>
+    <div class="links-caption micro" role="group" aria-label="Values on this axis" data-nl-label="Waarden op deze as"></div>
 
     <div class="pl-wrap">
       <div class="pl-grid"></div>
       <svg class="pl-lines" aria-hidden="true"></svg>
     </div>
-    <p class="plates-caption micro">Fotografie, Pim Top</p>
+    <p class="plates-caption micro" data-nl="Fotografie, Pim Top">Photography, Pim Top</p>
   </section>
 </main>
 
@@ -62,15 +62,16 @@
     <h2 id="viewer-title"></h2>
     <dl class="viewer-meta"></dl>
     <div class="viewer-tools">
-      <button type="button" class="tool micro" data-tool="out" aria-label="Zoom uit">−</button>
+      <button type="button" class="tool micro" data-tool="out" aria-label="Zoom out" data-nl-label="Zoom uit">−</button>
       <button type="button" class="tool micro" data-tool="in" aria-label="Zoom in">+</button>
-      <button type="button" class="tool micro" data-tool="measure" aria-pressed="false">Maat</button>
-      <button type="button" class="tool micro" data-tool="close">Sluit</button>
+      <button type="button" class="tool micro" data-tool="measure" aria-pressed="false" data-nl="Maat">Measure</button>
+      <button type="button" class="tool micro" data-tool="close" data-nl="Sluit">Close</button>
     </div>
   </div>
 </div>
 
 <script src="platen-data.js"></script>
+<script src="platen-en.js"></script>
 <script src="platen.js"></script>
 </body>
 </html>
